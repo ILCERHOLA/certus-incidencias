@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de Incidencias v0.1</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- PANTALLA DE INGRESO -->
+  <section id="login">
+    <div class="login-card">
+      <h1>Control de Incidencias</h1>
+      <p class="sub">Versión 0.1 · Autenticación, consultores y diseños</p>
+
+      <div class="tabs">
+        <button id="tabIn" class="on" type="button">Ingresar</button>
+        <button id="tabUp" type="button">Crear cuenta</button>
+      </div>
+
+      <form id="formLogin">
+        <div id="nameWrap" class="hidden">
+          <label for="lName">Nombre completo</label>
+          <input id="lName" autocomplete="name">
+        </div>
+        <label for="lMail">Correo institucional</label>
+        <input id="lMail" type="email" placeholder="usuario@certus.edu.pe" required>
+        <label for="lPass">Contraseña</label>
+        <input id="lPass" type="password" required minlength="6">
+        <div class="err" id="lErr" role="alert"></div>
+        <button class="btn block" id="lBtn">Ingresar</button>
+      </form>
+
+      <p class="hint">Solo cuentas <b>@certus.edu.pe</b>.<br>
+        
+    </div>
+  </section>
+
+  <!-- APLICACIÓN -->
+  <div id="app" class="hidden">
+    <aside id="side">
+      <div class="brand">Control de Incidencias<small>Versión 0.1</small></div>
+      <nav id="nav"></nav>
+      <div class="who">
+        <span id="whoRole"></span>
+        <b id="whoMail"></b>
+        <button class="btn sec sm" id="logout">Cerrar sesión</button>
+      </div>
+    </aside>
+    <div>
+      <div class="topbar"><button id="burger" aria-label="Menú">☰</button><b>Control de Incidencias</b></div>
+      <main id="view"></main>
+    </div>
+  </div>
+
+  <!-- VENTANA EMERGENTE (formularios) -->
+  <dialog id="dlg"><form method="dialog" id="dform"></form></dialog>
+
+  <!-- El orden de los scripts importa -->
+  <script src="js/utils.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/consultores.js"></script>
+  <script src="js/disenos.js"></script>
+  <script src="js/usuarios.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

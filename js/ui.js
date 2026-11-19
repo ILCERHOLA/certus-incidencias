@@ -4,6 +4,9 @@ const ROLES = { admin: "Administrador", coord: "Coordinador de Contenidos" };
 
 // [ruta, ícono, texto, soloAdmin]
 const PAGES = [
+  ["tablero",     "▦", "Tablero"],
+  ["incidencias", "⚑", "Incidencias"],
+  ["encargos",    "⇄", "Encargos"],
   ["consultores", "☺", "Consultores"],
   ["disenos",     "✎", "Diseños"],
   ["usuarios",    "⚙", "Usuarios", true]
@@ -20,9 +23,9 @@ function construirMenu() {
 
 // Muestra la pantalla que indica la dirección (#/consultores, #/disenos...)
 function route() {
-  const ruta = location.hash.replace("#/", "") || "consultores";
+  const ruta = location.hash.replace("#/", "") || "tablero";
   const pagina = PAGES.find(p => p[0] === ruta) || PAGES[0];
-  if (pagina[3] && me.rol !== "admin") { location.hash = "#/consultores"; return; }
+  if (pagina[3] && me.rol !== "admin") { location.hash = "#/tablero"; return; }
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.p === pagina[0]));
   $("#side").classList.remove("open");
   VIEWS[pagina[0]]();

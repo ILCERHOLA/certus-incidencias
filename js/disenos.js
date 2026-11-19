@@ -25,8 +25,9 @@ VIEWS.disenos = () => {
     b.onclick = () => formDiseno(buscar("disenos", b.dataset.e)));
   document.querySelectorAll("[data-x]").forEach(b =>
     b.onclick = () => confirmarBorrado("¿Eliminar este diseño?", () => {
-      db.disenos = db.disenos.filter(d => d.id !== b.dataset.x);
-      guardar(); VIEWS.disenos(); toast("Diseño eliminado");
+      if (db.encargos.some(e => e.disenoId === b.dataset.x)) { toast("No se puede: el diseño tiene encargos."); return; }
+      quitar("disenos", b.dataset.x);
+      VIEWS.disenos(); toast("Diseño eliminado");
     }));
 };
 
@@ -40,7 +41,7 @@ function formDiseno(d) {
     x => {
       x.nombre = x.nombre.trim();
       if (db.disenos.some(y => y !== d && y.nombre.toLowerCase() === x.nombre.toLowerCase())) return "Ya existe un diseño con ese nombre.";
-      if (d) Object.assign(d, x); else db.disenos.push({ id: uid("d"), ...x });
-      guardar(); VIEWS.disenos(); toast("Diseño guardado");
+      if (d) actualizar("disenos", d, x); else agregar("disenos", { id: uid("d"), ...x });
+      VIEWS.disenos(); toast("Diseño guardado");
     });
 }

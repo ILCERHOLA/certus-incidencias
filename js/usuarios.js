@@ -19,7 +19,7 @@ VIEWS.usuarios = () => {
     </table></div>`);
 
   document.querySelectorAll("[data-u]").forEach(s => s.onchange = () => {
-    buscar("users", s.dataset.u).rol = s.value;
-    guardar(); toast("Rol actualizado");
+    actualizar("users", buscar("users", s.dataset.u), { rol: s.value });
+    toast("Rol actualizado");
   });
 };

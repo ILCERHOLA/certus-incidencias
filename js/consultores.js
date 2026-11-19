@@ -26,8 +26,9 @@ VIEWS.consultores = () => {
     b.onclick = () => formConsultor(buscar("consultores", b.dataset.e)));
   document.querySelectorAll("[data-x]").forEach(b =>
     b.onclick = () => confirmarBorrado("¿Eliminar este consultor?", () => {
-      db.consultores = db.consultores.filter(c => c.id !== b.dataset.x);
-      guardar(); VIEWS.consultores(); toast("Consultor eliminado");
+       if (db.encargos.some(e => e.consultorId === b.dataset.x)) { toast("No se puede: el consultor tiene encargos."); return; }
+      quitar("consultores", b.dataset.x);
+      VIEWS.consultores(); toast("Consultor eliminado");
     }));
 };
 
@@ -47,7 +48,7 @@ function formConsultor(c) {                       // c existe = editar; no exist
       d.email = d.email.trim().toLowerCase();
       d.activo = d.activo === "1";
       if (db.consultores.some(x => x !== c && x.email === d.email)) return "Ya existe un consultor con ese correo.";
-      if (c) Object.assign(c, d); else db.consultores.push({ id: uid("c"), ...d });
-      guardar(); VIEWS.consultores(); toast("Consultor guardado");
+      if (c) actualizar("consultores", c, d); else agregar("consultores", { id: uid("c"), ...d });
+      VIEWS.consultores(); toast("Consultor guardado");
     });
 }

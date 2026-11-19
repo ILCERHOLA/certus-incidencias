@@ -80,3 +80,47 @@ dialog form{padding:22px}
   table.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 8px;text-align:right}
   table.stack td::before{content:attr(data-l);font-weight:600;color:var(--muted);text-align:left}
 }
+
+/* ===== Versión 0.2: incidencias, filtros y tablero ===== */
+:root{--c-baja:#16a34a;--c-media:#d97706;--c-alta:#dc2626;--c-critica:#7f1d1d}
+textarea{resize:vertical}
+.nota{font-size:13px;color:var(--muted);margin:10px 2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.filtros{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end}
+.filtros label{margin-top:0}
+
+/* Etiquetas de severidad, estado y nivel */
+.b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.b.baja{background:#dcfce7;color:#166534}
+.b.media{background:#fef3c7;color:#92400e}
+.b.alta{background:#fee2e2;color:#991b1b}
+.b.critica{background:#7f1d1d;color:#fff}
+.b.e-abierta{background:#fee2e2;color:#991b1b}
+.b.e-correccion{background:#fef3c7;color:#92400e}
+.b.e-resuelta{background:#dcfce7;color:#166534}
+.b.n-ok{background:#dcfce7;color:#166534}
+.b.n-medio{background:#fef3c7;color:#92400e}
+.b.n-alto{background:#fee2e2;color:#991b1b}
+
+/* Tablero */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.kpi .n{font-size:30px;font-weight:800;color:var(--brand)}
+.kpi .l{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+h2{font-size:16px;margin:0 0 12px}
+.bar{display:grid;grid-template-columns:150px 1fr 28px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar span:last-child{text-align:right;font-weight:600}
+.bar .t{background:var(--bg);border-radius:6px;height:16px;display:flex;overflow:hidden}
+.bar .t i{display:block;height:100%}
+i.c-baja{background:var(--c-baja)} i.c-media{background:var(--c-media)}
+i.c-alta{background:var(--c-alta)} i.c-critica{background:var(--c-critica)} i.c-tipo{background:var(--brand)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+
+@media (max-width:860px){
+  .filtros{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .bar{grid-template-columns:110px 1fr 24px}
+}

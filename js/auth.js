@@ -39,7 +39,7 @@ $("#formLogin").onsubmit = async e => {
     if (!nombre) { err.textContent = "Ingresa tu nombre completo."; return; }
     if (db.users.some(x => x.email === email)) { err.textContent = "Ese correo ya está registrado."; return; }
     const u = { id: uid("u"), nombre, email, pass: h, rol: "coord" };
-    db.users.push(u); guardar(); iniciar(u);
+     agregar("users", u); iniciar(u);
   }
 };
 

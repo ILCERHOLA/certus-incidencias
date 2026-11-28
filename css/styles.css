@@ -86,7 +86,8 @@ dialog form{padding:22px}
 textarea{resize:vertical}
 .nota{font-size:13px;color:var(--muted);margin:10px 2px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.filtros{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end}
+.filtros{display:grid;grid-template-columns:repeat(4,1fr) 1.4fr auto;gap:12px;align-items:end}
+.filtros.f-rep{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .filtros label{margin-top:0}
 
 /* Etiquetas de severidad, estado y nivel */
@@ -119,8 +120,39 @@ i.c-alta{background:var(--c-alta)} i.c-critica{background:var(--c-critica)} i.c-
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
 
 @media (max-width:860px){
-  .filtros{grid-template-columns:1fr 1fr}
+  .filtros,.filtros.f-rep{grid-template-columns:1fr 1fr}
+  .f-texto{grid-column:1/-1}
   .grid2{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
   .bar{grid-template-columns:110px 1fr 24px}
+}
+
+/* Reportes e impresión (guardar como PDF) */
+.kpis.k6{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.tot td{font-weight:700;border-top:2px solid var(--line,#cbd5e1)}
+.solo-imp{display:none}
+@page{margin:12mm}
+@media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  aside,.topbar,.no-imp,.toast,#dlg{display:none !important}
+  .solo-imp{display:block;margin-bottom:12px}
+  body,main{background:#fff !important}
+  #app>div{margin:0 !important}
+  .card{box-shadow:none !important;border:1px solid #ddd}
+  .kpi,tr{break-inside:avoid}
+  .page-head .btn,.page-head span{display:none}
+  #app{display:block}
+  table.stack thead{display:table-header-group}
+  table.stack tr{display:table-row;border:0;padding:0;margin:0}
+  table.stack td{display:table-cell;text-align:left;padding:6px 8px;border-bottom:1px solid #ddd}
+  table.stack td.num{text-align:right}
+  table.stack td::before{content:none}
+  .tw{overflow:visible !important}
+  table.stack{width:100%;font-size:11px}
+  table.stack th,table.stack td{padding:5px 4px}
+  table.stack th{letter-spacing:0;font-size:10px}
+  table.stack .b{font-size:10px;padding:2px 6px;white-space:normal}
+  .card{padding:12px}
+  .kpis,.kpis.k6{grid-template-columns:repeat(3,1fr)}
+  .grid2{grid-template-columns:1fr 1fr}
 }

@@ -7,6 +7,8 @@ const PAGES = [
   ["tablero",     "▦", "Tablero"],
   ["incidencias", "⚑", "Incidencias"],
   ["encargos",    "⇄", "Encargos"],
+  ["reporte",     "▤", "Reporte por consultor"],
+  ["consolidado", "Σ", "Reporte consolidado"],
   ["consultores", "☺", "Consultores"],
   ["disenos",     "✎", "Diseños"],
   ["usuarios",    "⚙", "Usuarios", true]

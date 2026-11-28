@@ -1,13 +1,21 @@
 "use strict";
 // ===== Pantalla: Incidencias (registro, edición y filtros) =====
-let F = { consultor: "", diseno: "", severidad: "", estado: "" };   // filtros activos
+let F = { consultor: "", diseno: "", severidad: "", estado: "", texto: "" };   // filtros activos
+
+// RF07: ¿la incidencia contiene el texto buscado? (descripción, tipo, consultor o diseño)
+function coincideTexto(i, d) {
+  const q = normalizar(F.texto.trim());
+  if (!q) return true;
+  return normalizar([i.descripcion, i.tipo, nombreConsultor(d.consultorId), nombreDiseno(d.disenoId)].join(" ")).includes(q);
+}
 
 VIEWS.incidencias = () => {
   const lista = db.incidencias
     .filter(i => {
       const d = datosDe(i);
       return (!F.consultor || d.consultorId === F.consultor) && (!F.diseno || d.disenoId === F.diseno) &&
-             (!F.severidad || i.severidad === F.severidad) && (!F.estado || i.estado === F.estado);
+             (!F.severidad || i.severidad === F.severidad) && (!F.estado || i.estado === F.estado) &&
+             coincideTexto(i, d);
     })
     .sort((a, b) => b.fecha.localeCompare(a.fecha));
 
@@ -31,11 +39,12 @@ VIEWS.incidencias = () => {
 
   const sel = (id, etiqueta, html) => `<div><label for="${id}">${etiqueta}</label><select id="${id}"><option value="">Todos</option>${html}</select></div>`;
   view(encabezado("Incidencias", `<button class="btn" id="nuevo">+ Nueva incidencia</button>`) + `
-    <div class="card filtros">
+        <div class="card filtros">
       ${sel("fc", "Consultor", opciones(db.consultores, F.consultor, c => c.id, c => c.nombre))}
       ${sel("fd", "Diseño", opciones(db.disenos, F.diseno, d => d.id, d => d.nombre))}
       ${sel("fs", "Severidad", opciones(Object.keys(SEV_LBL), F.severidad, x => x, x => SEV_LBL[x]))}
       ${sel("fe", "Estado", opciones(Object.keys(EST), F.estado, x => x, x => EST[x]))}
+      <div class="f-texto"><label for="ft">Buscar texto</label><input id="ft" type="search" placeholder="Descripción, tipo, consultor o diseño" value="${esc(F.texto)}"></div>
       <div><button class="btn sec" id="limpiar">Limpiar filtros</button></div>
     </div>
     <p class="nota">Mostrando <b>${lista.length}</b> de ${db.incidencias.length} incidencias.</p>
@@ -48,7 +57,12 @@ VIEWS.incidencias = () => {
 
   const filtro = (id, clave) => $(id).onchange = ev => { F[clave] = ev.target.value; VIEWS.incidencias(); };
   filtro("#fc", "consultor"); filtro("#fd", "diseno"); filtro("#fs", "severidad"); filtro("#fe", "estado");
-  $("#limpiar").onclick = () => { F = { consultor: "", diseno: "", severidad: "", estado: "" }; VIEWS.incidencias(); };
+   // El texto filtra mientras se escribe; se devuelve el cursor al campo después de redibujar
+  $("#ft").oninput = ev => {
+    F.texto = ev.target.value; VIEWS.incidencias();
+    const t = $("#ft"); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  };
+  $("#limpiar").onclick = () => { F = { consultor: "", diseno: "", severidad: "", estado: "", texto: "" }; VIEWS.incidencias(); };
   $("#nuevo").onclick = () => formIncidencia();
   document.querySelectorAll("[data-e]").forEach(b =>
     b.onclick = () => formIncidencia(buscar("incidencias", b.dataset.e)));

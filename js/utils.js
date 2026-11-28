@@ -34,3 +34,25 @@ function toast(mensaje) {
   document.body.append(t);
   setTimeout(() => t.remove(), 2400);
 }
+
+// Quita tildes y pasa a minúsculas, para buscar texto sin importar acentos ni mayúsculas
+const normalizar = t => String(t ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+// Descarga un archivo CSV. `filas` es una lista de listas (la primera es el encabezado).
+// Se agrega el BOM para que Excel respete las tildes, y se antepone ' a los textos que
+// empiezan con = + - @ para que Excel no los ejecute como fórmula.
+function descargarCSV(nombreArchivo, filas) {
+  const celda = v => {
+    let t = String(v ?? "");
+    if (/^[=+\-@]/.test(t) && isNaN(Number(t))) t = "'" + t;
+    return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  };
+  const texto = "﻿" + filas.map(f => f.map(celda).join(",")).join("\r\n");
+  const enlace = document.createElement("a");
+  enlace.href = URL.createObjectURL(new Blob([texto], { type: "text/csv;charset=utf-8" }));
+  enlace.download = nombreArchivo;
+  document.body.append(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
+}

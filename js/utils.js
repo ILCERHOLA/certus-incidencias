@@ -45,9 +45,9 @@ function descargarCSV(nombreArchivo, filas) {
   const celda = v => {
     let t = String(v ?? "");
     if (/^[=+\-@]/.test(t) && isNaN(Number(t))) t = "'" + t;
-    return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+    return /[";,\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
   };
-  const texto = "﻿" + filas.map(f => f.map(celda).join(",")).join("\r\n");
+  const texto = "\ufeff" + filas.map(f => f.map(celda).join(";")).join("\r\n");
   const enlace = document.createElement("a");
   enlace.href = URL.createObjectURL(new Blob([texto], { type: "text/csv;charset=utf-8" }));
   enlace.download = nombreArchivo;

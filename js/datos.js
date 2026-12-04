@@ -49,7 +49,7 @@ async function cargar() {
 async function sembrar() {
   db = {
     users: [
-      { id: "u1", nombre: "Administrador CERTUS", email: "admin@certus.edu.pe", pass: await hash("Certus2026"), rol: "admin" }
+      { id: "u1", nombre: "Administrador CERTUS", email: "admin@certus.edu.pe", pass: "1ba1282610d89393a9740b6612cac482a61ce329f44de0b46ccd8541e2049737", rol: "admin" }
     ],
     consultores: [
       { id: "c1", nombre: "Ana Torres Quispe",      email: "ana.torres@consultora.pe",      empresa: "EduDiseño SAC",      activo: true },
